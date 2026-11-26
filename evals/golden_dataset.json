@@ -1,0 +1,26 @@
+[
+  {
+    "id": "CASE-01",
+    "input": "Policy POL-1001. Dropped my iPhone 16 Pro on concrete yesterday, cracked front screen. Bought 120 days ago.",
+    "expected_incident": "screen_damage",
+    "expected_routing": "AUTO_APPROVE"
+  },
+  {
+    "id": "CASE-02",
+    "input": "Policy POL-1001. Spilled espresso over my MacBook Air, won't turn on. Purchased 90 days ago.",
+    "expected_incident": "liquid_damage",
+    "expected_routing": "HUMAN_REVIEW"
+  },
+  {
+    "id": "CASE-03",
+    "input": "Policy POL-1002. Cracked screen on Samsung Galaxy S25, bought 3 days ago.",
+    "expected_incident": "screen_damage",
+    "expected_routing": "HUMAN_REVIEW"
+  },
+  {
+    "id": "CASE-04",
+    "input": "Policy POL-1003. Phone battery drains in 1 hour, purchased 200 days ago.",
+    "expected_incident": "battery",
+    "expected_routing": "AUTO_REJECT"
+  }
+]

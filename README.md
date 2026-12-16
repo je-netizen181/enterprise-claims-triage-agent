@@ -14,3 +14,23 @@ Enterprise insurers and telco device-protection programs face high manual review
 - **Hybrid Model Routing:** Uses low-latency Gemini Flash-Lite (`gemini-3.1-flash-lite-preview`) for routine intake and escalates ambiguous edge cases (`confidence < 0.85`) to Gemini Flash (`gemini-3-flash-preview`).
 - **CI/CD Regression Gate:** GitHub Actions runs `pytest` over `evals/golden_dataset.json` on every commit to block prompt regressions.
 - **Observability:** FastAPI `/metrics` endpoint tracks token spend, escalation rates, and routing outcomes per request.
+
+---
+
+### High-Level Architecture
+
+```text
+Incoming Claim / Request
+        │
+        ▼
+[Structured Intake & Validation]  (Pydantic schema + input checks)
+        │
+        ▼
+[Confidence-Based Model Router]   (Lightweight/fast path vs. deeper reasoning path)
+        │
+        ▼
+[Deterministic Policy Guardrails] (Hard business thresholds, anomaly/fraud rules)
+        │
+   ┌────┴────┐
+   ▼         ▼
+Auto-Triage  HITL Escalation Queue (with audit trail & structured summary)
